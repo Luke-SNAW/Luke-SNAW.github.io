@@ -2,9 +2,13 @@
 id: ataxcwed7jsdij9iwqz5m9e
 title: Articles I read in 2026
 desc: ""
-updated: 1794365028801
+updated: 1795425704267
 created: 1766965709816
 ---
+
+## Week 47, 2026
+
+- [Do Repeat Yourself](https://arcentry.com/blog/do-repeat-yourself/)argues that **Service-Oriented Architecture** is often superior to forced standardization. While teams at Megabank faced inefficiency by recreating similar features, centralizing the technology stack caused delays and productivity loss. Allowing teams to use diverse tools is a **good inefficiency** because it accommodates specific requirements. Ultimately, success relies on **standardized interfaces** and clear boundaries rather than identical codebases. By prioritizing **team autonomy** over perfect technical uniformity, organizations can ship products faster and avoid unnecessary bottlenecks.
 
 ## Week 46, 2026
 

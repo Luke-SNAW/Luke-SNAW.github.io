@@ -2,7 +2,7 @@
 id: j0N1aVKxe96dktmyADG9U
 title: Software Engineering
 desc: ""
-updated: 1788840469315
+updated: 1795076264732
 created: 1645514209965
 ---
 
@@ -76,6 +76,8 @@ created: 1645514209965
   - https://www.danielsen.com/jokes/objecttoaster.txt
     - A king presented two advisors with a metal box featuring two slots, a knob, and a lever, asking them to identify it and design an embedded computer for it. The first advisor, an Electrical Engineer, identified the object as a toaster and proposed a simple four-bit micro-controller design. This design would read the darkness knob to select a timer value, heat the elements, and pop up the toast. The second advisor, a software developer, argued that the device was a "breakfast food cooker" with future potential for cooking various items like waffles, sausage, and eggs. He proposed an object-oriented solution with class specialization, multiple inheritance for complex items like ham and cheese omelettes, concurrent processing, and a graphical user interface booting UNIX. This complex design required a powerful hardware platform. The king, deeming the software developer's approach impractical, had him beheaded.
 - [A faster way to convert a timestamp ➜ Hour, Min, Sec](https://www.benjoffe.com/fast-time-of-day)
+- [Do Repeat Yourself](https://arcentry.com/blog/do-repeat-yourself/)argues that **Service-Oriented Architecture** is often superior to forced standardization. While teams at Megabank faced inefficiency by recreating similar features, centralizing the technology stack caused delays and productivity loss. Allowing teams to use diverse tools is a **good inefficiency** because it accommodates specific requirements. Ultimately, success relies on **standardized interfaces** and clear boundaries rather than identical codebases. By prioritizing **team autonomy** over perfect technical uniformity, organizations can ship products faster and avoid unnecessary bottlenecks.
+- 
 
 ## Modeling
 
@@ -141,7 +143,9 @@ This guide discusses different approaches to representing hexagonal grids in cod
 
 ## [Approximate timing for various operations on a typical PC](https://norvig.com/21-days.html)
 
+```html
 <table border="1" cellpadding="2" cellspacing="2"><tbody><tr><td>execute typical instruction</td><td align="right">1/1,000,000,000 sec = 1 nanosec</td></tr><tr><td>fetch from L1 cache memory</td><td align="right">0.5 nanosec</td></tr><tr><td>branch misprediction</td><td align="right">5 nanosec</td></tr><tr><td>fetch from L2 cache memory</td><td align="right">7 nanosec</td></tr><tr><td>Mutex lock/unlock</td><td align="right">25 nanosec</td></tr><tr><td>fetch from main memory</td><td align="right">100 nanosec</td></tr><tr><td>send 2K bytes over 1Gbps network</td><td align="right">20,000 nanosec</td></tr><tr><td>read 1MB sequentially from memory</td><td align="right">250,000 nanosec</td></tr><tr><td>fetch from new disk location (seek)</td><td align="right">8,000,000 nanosec</td></tr><tr><td>read 1MB sequentially from disk</td><td align="right">20,000,000 nanosec</td></tr><tr><td>send packet US to Europe and back</td><td align="right">150 milliseconds = 150,000,000 nanosec</td></tr></tbody></table>
+```
 
 ## Crypto
 
