@@ -2,7 +2,7 @@
 id: fgyokvk4pm74bcgse3wyejm
 title: '2026년 11월'
 desc: ''
-updated: 1795427569899
+updated: 1795772532471
 created: 1794550795977
 ---
 
@@ -14,3 +14,7 @@ created: 1794550795977
   - [[20분 명상|daily.journal.2026.11.19#20분-명상]]
 - [[수면처럼 입면, 녹초처럼 휴식|daily.journal.2026.11.20#수면처럼-입면-녹초처럼-휴식]]
 - [[빡센 일 전에는 스트레스, 휴식 관리|daily.journal.2026.11.21#빡센-일-전에는-스트레스-휴식-관리]]
+- [[In a Station of the Metro|poem.in-a-station-of-the-metro]]
+- [[걷기도 서예처럼|daily.journal.2026.11.24#걷기도-서예처럼]]
+  - [[저글링도 서예처럼|daily.journal.2026.11.27#저글링도-서예처럼]]
+- [[수단으로써 고통|daily.journal.2026.11.24#수단으로써-고통]]
