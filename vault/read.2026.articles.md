@@ -8,7 +8,7 @@ created: 1766965709816
 
 ## Week 48, 2026
 
-- [LLM agents work for their parent companies, not for you | Michael Harley](https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/) 
+- [LLM agents work for their parent companies, not for you | Michael Harley](https://michaelharley.net/posts/2026/11/01/llm-agents-work-for-their-parent-companies-not-for-you/)
   > The robot, which is my robot that I pay a pretty penny for, will not attempt to work around the challenge at Bandcamp so that I can more easily connect with bands to complete a sale, **but it will download the YouTube song, which doesn't send any money to the band or anyone**???
 
 ## Week 47, 2026
