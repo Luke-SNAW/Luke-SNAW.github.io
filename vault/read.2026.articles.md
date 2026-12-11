@@ -2,9 +2,14 @@
 id: ataxcwed7jsdij9iwqz5m9e
 title: Articles I read in 2026
 desc: ""
-updated: 1795678986172
+updated: 1796891827243
 created: 1766965709816
 ---
+
+## Week 50, 2026
+
+- [Backblaze customer found a tracking pixel that sent user file names to LinkedIn](https://arstechnica.com/information-technology/2026/12/backblaze-customer-found-a-tracking-pixel-that-sent-user-file-names-to-linkedin/)
+- [The New Autodidacts - Lifelong learning in the age of MasterClass](https://yalereview.org/article/charlie-tyson-new-autodidacts) - In The New Autodidacts, Charlie Tyson explores the surge of lifelong learning platforms like MasterClass that have emerged to meet an adult desire for knowledge and skill acquisition. This trend reflects both a hunger for intellectual fulfillment and the economic precarity that has displaced many scholars from traditional university roles. While these digital ventures offer accessibility and convenience, they frequently prioritize commercialized, bite-sized productivity over the deep, human-to-human engagement characteristic of traditional apprenticeship. The author contrasts these modern online models with historical examples of collective autodidacticism, such as nineteenth-century workers libraries, which served to empower individuals through shared, bottom-up intellectual growth. By reflecting on personal piano lessons with a demanding mentor, Tyson underscores that the true value of education lies not in marketable hacks or AI-simulated expertise, but in the challenging, asymmetric relationship between teacher and student. Ultimately, the quest for lifelong learning in an era of technological mediation risks reducing education to a commodity, suggesting that while we gain unprecedented access to information, we may be losing the formative, transformative power of genuine scholarly connection.
 
 ## Week 48, 2026
 

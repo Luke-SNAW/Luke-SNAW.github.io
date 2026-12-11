@@ -2,7 +2,7 @@
 id: e27crz1ovxiph9ohvbjedy6
 title: Setting Front CDN
 desc: ""
-updated: 1786336141347
+updated: 1796964060052
 created: 1646021156163
 ---
 
@@ -107,15 +107,14 @@ RefreshHit 과정:
 
 ```yaml
 aws s3 sync .output/public s3://$PROJECT_NAME \
+--exclude "*.html" \
+--cache-control 'max-age=31536000, immutable'
+aws s3 sync .output/public s3://$PROJECT_NAME \
 --exclude "*" --include "*.html" \
---cache-control 'no-store, no-cache, must-revalidate' \
+--cache-control 'no-cache' \
 --delete
 aws s3 sync .output/public s3://$PROJECT_NAME \
---exclude "*" --include "*.js" \
---cache-control 'no-store, no-cache, must-revalidate' \
---delete
-aws s3 sync .output/public s3://$PROJECT_NAME \
---exclude "*.html" --exclude "*.js" \
+--exclude "*.html" \
 --cache-control 'max-age=31536000, immutable' \
 --delete
 ```
