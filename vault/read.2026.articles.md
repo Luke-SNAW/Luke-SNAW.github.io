@@ -2,9 +2,13 @@
 id: ataxcwed7jsdij9iwqz5m9e
 title: Articles I read in 2026
 desc: ""
-updated: 1796891827243
+updated: 1797470066978
 created: 1766965709816
 ---
+
+## Week 51, 2026
+
+- [Researcher releases iOS zero-day after no response from Apple](https://github.com/lostfnm/hotd0g)
 
 ## Week 50, 2026
 
