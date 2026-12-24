@@ -2,7 +2,7 @@
 id: 57o7d6e8autamxgb2jka1qf
 title: Juggling
 desc: ""
-updated: 1796974492452
+updated: 1798086456461
 created: 1779352821282
 ---
 
@@ -43,6 +43,8 @@ created: 1779352821282
 - 오른쪽 Factory (Level 3) 시작 - 2026-11-13
 - 423 시작 (Level 2) - 2026-12-11
   - 30개 성공률이 어느 정도 되니 다음 trick 슬슬 탐색하자
+- Windmill 시작 (Level 5) - 2026-12-22
+  - 양손 회전 trick으로 고르다보니 level이 좀 뛰었음
 
 ---
 
