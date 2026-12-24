@@ -1,0 +1,131 @@
+<h1 id="lm-studio-bionic">Lm Studio Bionic<a aria-hidden="true" class="anchor-heading icon-link" href="#lm-studio-bionic"></a></h1>
+<h1 id="lm-studio--bionic--퇴출-기록--단점-정리">LM Studio / Bionic — 퇴출 기록 &#x26; 단점 정리<a aria-hidden="true" class="anchor-heading icon-link" href="#lm-studio--bionic--퇴출-기록--단점-정리"></a></h1>
+<blockquote>
+<p>작성일: 2026-12-10 / 퇴출 사유: 2026-12-08 새벽 자동 업데이트 실패로 실행파일 소실, 재설치로도 복구 불가.</p>
+</blockquote>
+<h2 id="1-퇴출을-결정한-사건-2026-12-08">1. 퇴출을 결정한 사건 (2026-12-08)<a aria-hidden="true" class="anchor-heading icon-link" href="#1-퇴출을-결정한-사건-2026-12-08"></a></h2>
+<ul>
+<li><strong>새벽 01:00, 사용자 모르는 사이에 업데이트가 자동 실행됨</strong>
+<ul>
+<li><code>main.log</code> 마지막 기록: <code>Auto install update on quit</code> → <code>Bionic-1.2.5-3-win32-x64.exe</code> 를 <code>/S</code>(silent, 무음 무확인) 인자로 <strong>자동 실행</strong></li>
+<li>인스톨러가 중간에 사망 → <strong><code>Bionic.exe</code>가 설치 폴더에서 소실</strong>, 그 뒤에 찍힌 로그 0행</li>
+<li>재실행 시 로그 없음, 에러 없음, Windows Security 기록도 <strong>아무도 모르게 조용히 증발</strong></li>
+</ul>
+</li>
+<li><strong>동시에 런타임 소유권 충돌</strong>: <code>Local inference is changing ownership</code> × 4건 — LM Studio의 공용 데몬 <code>lms</code>와 Bionic이 파일을 두고 경쟁 중</li>
+<li><strong>재설치로 복구 불가</strong>:
+<ul>
+<li>같은 경로·같은 버전의 재설치는 Squirrel이 "이미 설치됨"으로 판단 → <strong>실종 파일은 건너뜀</strong></li>
+<li>실행 시 <code>Cannot find module ...\main\index.js</code> 발생 → Electron 쉘(<code>Bionic.exe</code>)만 존재, 실제 앱 코드가 없음</li>
+<li>실행 시 <strong>에러 다이얼로그 없이 조용히 종료</strong> (사용자 알림 불가)</li>
+</ul>
+</li>
+<li><strong>사건의 핵심 구조</strong>: LM Studio 폴더 <em>내부</em>에 Bionic이 깔려 있었음(<code>E:\r\LM Studio\Bionic\</code>) → 어느 쪽이든 폴더를 sweep하면 상대 파일이 같이 사라지는 취약 구조</li>
+</ul>
+<h2 id="2-lm-studio--구조적-단점">2. LM Studio — 구조적 단점<a aria-hidden="true" class="anchor-heading icon-link" href="#2-lm-studio--구조적-단점"></a></h2>
+<h3 id="21-설치데이터-구조-파편화된-은밀-폴더-56곳">2.1 설치/데이터 구조: 파편화된 은밀 폴더 5~6곳<a aria-hidden="true" class="anchor-heading icon-link" href="#21-설치데이터-구조-파편화된-은밀-폴더-56곳"></a></h3>
+<div class="table-responsive">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>위치</th><th>내용</th></tr></thead><tbody><tr><td><code>%LOCALAPPDATA%\Programs\LM Studio\</code> (또는 사용자 지정)</td><td>프로그램 본체</td></tr><tr><td><code>%USERPROFILE%\.lmstudio\</code></td><td><strong>모델·런타임·설정 — 숨김 폴더</strong>, "모델은 설치 폴더에"라는 직관과 다름</td></tr><tr><td><code>%USERPROFILE%\.lmstudio-home-pointer</code></td><td>1바이트 포인터</td></tr><tr><td><code>%APPDATA%\LM Studio\</code></td><td>앱 상태·캐시·채팅 이력</td></tr><tr><td><code>%LOCALAPPDRAW%\lm-studio-updater\</code></td><td><strong>pending 업데이트 인스톨러가 바로 여기</strong>(12/8 사건의 주범 파일 존재처)</td></tr><tr><td><code>%LOCALAPPDATA%\lm-studio-updates\</code></td><td>업데이트 임시 파일</td></tr><tr><td><code>PATH</code> 환경변수</td><td><code>lms</code> CLI 진입점 — <strong>해지설치기가 안 지우며</strong>, 수동 제거 필요</td></tr></tbody></table></div>
+<p>→ 어느 한 폴더 정도만 지워도 "사양"이 되고, <strong>프로그램 폴더 하나 보는 것만으로는 시스템 상태가 안 보임</strong>.</p>
+<h3 id="22-해지설치기">2.2 해지설치기<a aria-hidden="true" class="anchor-heading icon-link" href="#22-해지설치기"></a></h3>
+<ul>
+<li><strong>데이터 폴더(<code>.lmstudio</code>)와 PATH 항목을 제거하지 않음</strong> — "무결점 무제거"인 것이 기본값</li>
+<li>모델 저장 위치를 설치 폴더 안으로 지정하면, <strong>해지설치 시 100GB 모델을 통째로 삭제</strong>하는 버그가 <a href="https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/508">report됨</a>, 0.3.13 이후 차단(설치 금지로 우회)</li>
+</ul>
+<h3 id="23-자동-업데이트-사건의-직접-원인">2.3 자동 업데이트 (사건의 직접 원인)<a aria-hidden="true" class="anchor-heading icon-link" href="#23-자동-업데이트-사건의-직접-원인"></a></h3>
+<ul>
+<li><strong>앱 자체 자동 업데이트를 끄는 설정이 아예 없음</strong> (러닝타임 확장팩만 토글 존재) — <a href="https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/2688">기능 요청 #2688</a> 2026-12-01에 open 그대로</li>
+<li>공식 릴리스 노트(1.2.3)에는 <strong>"백그라운드 다운로드만 하고, 설치 시 확인"</strong>이라고 되어 있으나:
+<ul>
+<li><code>Auto install update on quit</code> — <strong>앱을 마치는 순간 조용히 <code>/S</code>로 설치</strong>까지 진행</li>
+<li>42,000명 이상이 한 번에 강제로 1.2.x로 올라간 기록 존재 — "확인"은 신뢰할 수 없음</li>
+</ul>
+</li>
+<li>업데이트 실패 시 <strong>사용자에게 아무 알림 없음</strong> (에러 다이얼로그, 로그, 이벤트 뷰어 어느 쪽에도 안 남음)</li>
+<li>실패한 업데이트 인스톨러가 <code>pending\</code>에 <strong>영원히 남아있어서</strong>, 다음 재시작/재설치에서 <strong>같은 실패가 재발</strong></li>
+<li>업데이트 실행에 <strong>관리자 권한 필요</strong> — 인스톨러가 권한 부족으로 죽으면 half-install 상태로 남음 (Bionic #1441 패턴)</li>
+</ul>
+<h3 id="24-공유-런타임lms-구조">2.4 공유 런타임(<code>lms</code>) 구조<a aria-hidden="true" class="anchor-heading icon-link" href="#24-공유-런타임lms-구조"></a></h3>
+<ul>
+<li>LM Studio와 Bionic이 <strong>같은 <code>lms</code> 데몬 + 같은 <code>.lmstudio</code> 스토리지</strong>를 공유</li>
+<li>두 앱이 동시에 열리거나 번갈아 실행될 때 <strong>파일 소유권/핸들 충돌</strong> 반복 보고: <a href="https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/2485">#2485</a>, <a href="https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/2560">#2560</a>, <a href="https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/2567">#2567</a></li>
+<li><code>lms</code> 데몬이 백그라운드로 상주 — 프로그램이 "종료된" 것처럼 보여도 <strong>아직 종료 안 된 상태</strong></li>
+</ul>
+<h2 id="3-bionic--추가-단점-lm-studio-구조를-상속한-것-포함">3. Bionic — 추가 단점 (LM Studio 구조를 상속한 것 포함)<a aria-hidden="true" class="anchor-heading icon-link" href="#3-bionic--추가-단점-lm-studio-구조를-상속한-것-포함"></a></h2>
+<ul>
+<li><strong>Electron 쉘 구조</strong>: <code>Bionic.exe</code>는 <code>resources\app\.webpack-bionic\main\index.js</code>를 불러와야 하는 껍데기뿐. 업데이트 partial 실패 시 <strong>index.js가 없어도 exe는 있음</strong> → 실행 시 에러/로그 없이 조용히 죽음</li>
+<li><strong>크래시 시에도 로그를 못 씀</strong>: <code>Crashpad</code> 덤프만 남는 케이스가 보고됨 (<a href="https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/2196">#2196</a>)</li>
+<li><strong>상태 파일 파괴 시 "Failed to Start LM Studio" 오류로 재불가</strong>: <code>%USERPROFILE%\.lmstudio\.internal\ui-state\bionic\window-*.json</code> 이 NUL 바이트로 깨지면 <strong>설치 폴더 자체를 통째로 지워도 안 고침</strong> (#2688 라인)</li>
+<li><strong>다운로드/업데이트 서버 도메인 2개</strong>(<code>bionic-updates.lmstudio.ai</code>, <code>bionic-installers.lmstudio.ai</code>)에 의존 — 사용자가 끌 수 있는 토글이 없으므로, 업데이트를 막는 <strong>유일한 방법은 hosts 파일을 직접 고치는 것</strong></li>
+<li>에이전트 기능(파일 조작, 브라우저 제어 등)이 쓸모 있음에도 <strong>상위구조가 불안정하면 위험한 기능</strong> — "멀쩡히 잘 쓰고 있었는데"가 실제로 발생한 본인이 바로 그 사례</li>
+</ul>
+<h2 id="4-교훈-다음부터의-기준">4. 교훈 (다음부터의 기준)<a aria-hidden="true" class="anchor-heading icon-link" href="#4-교훈-다음부터의-기준"></a></h2>
+<div class="table-responsive">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>원칙</th><th>이번 사례에서 위반된 곳</th></tr></thead><tbody><tr><td><strong>자동 업데이트는 끄거나 수동</strong></td><td>LM Studio 앱 업데이트 토글 없음, <code>/S</code> silent install</td></tr><tr><td><strong>데이터 1개 폴더, 모델 경로 명시 지정</strong></td><td>모델이 숨김 폴더 <code>.lmstudio</code>에, pending 인스톨러가 <code>lm-studio-updater</code>에</td></tr><tr><td><strong>재설치가 "완전 복구"를 보장하는 구조</strong></td><td>같은 버전 재설치는 실종 파일 건너뜀 (Squirrel)</td></tr><tr><td><strong>에러 시 사용자에게 신호</strong></td><td>실행파일 소실 + 로그 0행 + Security 기록 없음</td></tr><tr><td><strong>주요 앱 2개를 같은 폴더에 중첩 금지</strong></td><td><code>E:\r\LM Studio\Bionic\</code> 구조</td></tr></tbody></table></div>
+<p><strong>대체로 고른 것: Ollama</strong> — 모델은 <code>~/.ollama/models</code> 1개 폴더, 경로 <code>OLLAMA_MODELS</code>로 명시 변경 가능, 자동 업데이트 없음(수동), 실패 시 알림 있음.</p>
+<hr>
+<p>필요하면 이 내용을 그대로 파일로 저장해 두세요. 혹시 LM Studio가 다시 필요해질 때(예: 로컬 API서버가)는, <strong>모델 경로를 C:가 아닌 별도 드라이브로 명시 지정 + hosts 기반 업데이트 차단</strong>을 하겠다는 메모를 뒤에 덧붙이는 걸 권장합니다.</p>
