@@ -1,0 +1,45 @@
+<h1 id="2026">2026<a aria-hidden="true" class="anchor-heading icon-link" href="#2026"></a></h1>
+<h2 id="typescript의-satisfies로-가짜-api-응답-검사하기">TypeScript의 <code>satisfies</code>로 가짜 API 응답 검사하기<a aria-hidden="true" class="anchor-heading icon-link" href="#typescript의-satisfies로-가짜-api-응답-검사하기"></a></h2>
+<p>Playwright의 <code>route.fulfill({ json })</code>은 제품 등록 API의 응답 형식을 검사하지 않는다. 그래서 <a href="/../tests/registration-fixtures.ts">제품 등록 테스트</a>에서는 정상 응답 데이터를 만들 때 <code>satisfies</code>로 필수 필드와 허용 값을 검사한다.</p>
+<pre class="language-ts"><code class="language-ts"><span class="token keyword">type</span> <span class="token class-name"><span class="token maybe-class-name">Identity</span></span> <span class="token operator">=</span> <span class="token punctuation">{</span>
+  name<span class="token operator">:</span> <span class="token builtin">string</span>
+  birthday<span class="token operator">:</span> <span class="token builtin">string</span>
+  gender<span class="token operator">:</span> <span class="token string">"여성"</span> <span class="token operator">|</span> <span class="token string">"남성"</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">const</span> a<span class="token operator">:</span> <span class="token maybe-class-name">Identity</span> <span class="token operator">=</span> <span class="token punctuation">{</span> name<span class="token operator">:</span> <span class="token string">"김가상"</span><span class="token punctuation">,</span> birthday<span class="token operator">:</span> <span class="token string">"20071117"</span><span class="token punctuation">,</span> gender<span class="token operator">:</span> <span class="token string">"여성"</span> <span class="token punctuation">}</span>
+<span class="token keyword">const</span> b <span class="token operator">=</span> <span class="token punctuation">{</span>
+  name<span class="token operator">:</span> <span class="token string">"김가상"</span><span class="token punctuation">,</span>
+  birthday<span class="token operator">:</span> <span class="token string">"20071117"</span><span class="token punctuation">,</span>
+  gender<span class="token operator">:</span> <span class="token string">"여성"</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span> satisfies <span class="token maybe-class-name">Identity</span>
+</code></pre>
+<p>두 선언 모두 <code>birthday</code>를 빠뜨리거나 <code>gender</code>에 <code>'여자'</code>를 넣으면 타입 오류가 난다. 차이는 <strong>처음에 넣은 <code>'여성'</code>을 <code>'남성'</code>으로 바꿀 때</strong> 드러난다.</p>
+<pre class="language-ts"><code class="language-ts">a<span class="token punctuation">.</span><span class="token property-access">gender</span> <span class="token operator">=</span> <span class="token string">"남성"</span> <span class="token comment">// 통과</span>
+b<span class="token punctuation">.</span><span class="token property-access">gender</span> <span class="token operator">=</span> <span class="token string">"남성"</span> <span class="token comment">// 타입 오류</span>
+</code></pre>
+<ul>
+<li><code>a: Identity</code>로 선언하면 <code>a.gender</code>의 타입은 <code>'여성' | '남성'</code>이다. 두 값 중 어느 쪽이든 대입할 수 있다.</li>
+<li><code>satisfies Identity</code>는 객체가 <code>Identity</code>에 맞는지 검사하고 추론된 타입을 유지한다. 여기서 <code>b.gender</code>의 타입은 <code>'여성'</code>이므로 <code>'남성'</code>을 대입할 수 없다.</li>
+</ul>
+<p><code>satisfies</code>가 모든 속성의 값을 고정하지는 않는다. <code>b.name</code>은 <code>string</code>으로 추론되므로 다른 이름을 대입할 수 있다.</p>
+<p><code>satisfies</code>는 타입 검사 시점에만 적용된다. 예를 들어 <code>birthday</code>에 <code>'잘못된 날짜'</code>를 넣어도 문자열이므로 통과한다. 실제 서버 응답의 날짜 형식은 실행 중에 별도로 검사해야 한다.</p>
+<h2 id="html의-inert로-동의서-제출-중-약관과-서명-변경-막기">HTML의 <code>inert</code>로 동의서 제출 중 약관과 서명 변경 막기<a aria-hidden="true" class="anchor-heading icon-link" href="#html의-inert로-동의서-제출-중-약관과-서명-변경-막기"></a></h2>
+<p><a href="/../app/components/registration/ConsentForm.vue#L146">제품 등록 동의서</a>에서는 재인증이나 제출이 진행되는 동안 약관 동의와 전자서명을 잠근다. 사용자가 기다리는 사이에 내용을 바꾸면 화면에 보이는 값과 이미 제출한 값이 달라질 수 있기 때문이다.</p>
+<p>전자서명을 그리는 <code>canvas</code>는 <code>disabled</code>를 지원하지 않는다. 그래서 약관과 서명을 감싸는 <code>div</code>에 <code>inert</code>를 적용해 두 영역을 함께 잠근다.</p>
+<pre class="language-vue"><code class="language-vue">&#x3C;div :inert="isPending">
+  &#x3C;RegistrationTerms />
+  &#x3C;InputSignature />
+&#x3C;/div>
+</code></pre>
+<p><code>isPending</code>이 <code>true</code>이면 해당 영역은 화면에 그대로 보이지만 클릭하거나 터치로 서명할 수 없다. Tab 키로 포커스를 옮길 수도 없다. <code>false</code>가 되면 다시 조작할 수 있다.</p>
+<p><code>inert</code>가 적용된 영역은 접근성 트리에서도 제외된다. 스크린 리더 사용자가 들어야 하는 진행 안내는 잠긴 영역 밖에 둔다. <a href="https://developer.mozilla.org/ko/docs/Web/HTML/Reference/Global_attributes/inert">MDN의 inert 설명</a></p>
+<h2 id="javascript의-void로-promise를-기다리지-않는-의도-나타내기">JavaScript의 <code>void</code>로 Promise를 기다리지 않는 의도 나타내기<a aria-hidden="true" class="anchor-heading icon-link" href="#javascript의-void로-promise를-기다리지-않는-의도-나타내기"></a></h2>
+<p><a href="/../app/components/registration/verifySN.vue#L69">제품 인증키 입력 화면</a>에서는 미리 받은 인증키가 있으면 화면이 열릴 때 자동으로 확인한다.</p>
+<pre class="language-ts"><code class="language-ts"><span class="token function">onMounted</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=></span> <span class="token punctuation">{</span>
+  <span class="token keyword control-flow">if</span> <span class="token punctuation">(</span>props<span class="token punctuation">.</span><span class="token property-access">serialNumber</span><span class="token punctuation">)</span> <span class="token keyword">void</span> <span class="token function">checkSerialNumber</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">}</span><span class="token punctuation">)</span>
+</code></pre>
+<p><code>checkSerialNumber()</code>는 <code>Promise&#x3C;void></code>를 반환하는 비동기 함수다. 인증키가 유효하면 다음 단계로 이동하도록 알리고, 확인에 실패하면 안내 문구를 설정한다. <code>onMounted</code> 콜백에는 확인이 끝난 뒤 할 일이 없어서 <strong>반환된 Promise를 의도적으로 사용하지 않는다는 뜻으로</strong> <code>void</code>를 붙였다.</p>
+<p><code>void</code> 연산자는 오른쪽 표현식을 실행한 뒤 결과를 버리고 <code>undefined</code>를 반환한다. 위 코드에서 <code>void</code>를 빼도 인증키 확인은 똑같이 시작되고 콜백은 완료를 기다리지 않는다.</p>
+<p><strong><code>void</code>는 Promise의 거부를 처리하지 않는다.</strong> 예상하지 못한 오류로 Promise가 거부되면 함수 안에서 <code>try...catch</code>로 처리하거나 호출할 때 <code>.catch()</code>를 붙여야 한다.</p>
